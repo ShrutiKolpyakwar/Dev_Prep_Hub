@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">Problems</h2>
+
+{# ---- Topic tabs like LeetCode ---- #}
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item">
+    <a class="nav-link {% if not selected_topic %}active{% endif %}"
+       href="{{ url_for('problems', difficulty=selected_difficulty) }}">
+      All
+    </a>
+  </li>
+
+  {# Static topic tabs: Array / String / Stack / Tree / DP #}
+  <li class="nav-item">
+    <a class="nav-link {% if selected_topic == 'Array' %}active{% endif %}"
+       href="{{ url_for('problems', topic='Array', difficulty=selected_difficulty) }}">
+      Array
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if selected_topic == 'String' %}active{% endif %}"
+       href="{{ url_for('problems', topic='String', difficulty=selected_difficulty) }}">
+      String
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if selected_topic == 'Stack' %}active{% endif %}"
+       href="{{ url_for('problems', topic='Stack', difficulty=selected_difficulty) }}">
+      Stack
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if selected_topic == 'Tree' %}active{% endif %}"
+       href="{{ url_for('problems', topic='Tree', difficulty=selected_difficulty) }}">
+      Tree
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link {% if selected_topic == 'DP' %}active{% endif %}"
+       href="{{ url_for('problems', topic='DP', difficulty=selected_difficulty) }}">
+      DP
+    </a>
+  </li>
+</ul>
+
+{# ---- Difficulty filter (topic comes from the active tab) ---- #}
+<form class="row g-3 mb-3" method="get">
+  <input type="hidden" name="topic" value="{{ selected_topic or '' }}">
+  <div class="col-md-4">
+    <select name="difficulty" class="form-select">
+      <option value="">All Difficulties</option>
+      <option value="Easy"   {% if selected_difficulty == "Easy" %}selected{% endif %}>Easy</option>
+      <option value="Medium" {% if selected_difficulty == "Medium" %}selected{% endif %}>Medium</option>
+      <option value="Hard"   {% if selected_difficulty == "Hard" %}selected{% endif %}>Hard</option>
+    </select>
+  </div>
+  <div class="col-md-4">
+    <button class="btn btn-primary" type="submit">Filter</button>
+  </div>
+</form>
+
+{# ---- Problems table ---- #}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Title</th>
+      <th>Topic</th>
+      <th>Difficulty</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in problems %}
+    <tr>
+      <td><a href="{{ url_for('problem_detail', problem_id=p.id) }}">{{ p.title }}</a></td>
+      <td>{{ p.topic }}</td>
+      <td>{{ p.difficulty }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">No problems found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

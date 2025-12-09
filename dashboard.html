@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard-hero mb-4">
+  <div>
+    <h1 class="dashboard-title">Dashboard</h1>
+    <p class="dashboard-subtitle">
+      Track your coding journey, fix your habits, and jump into the next problem.
+    </p>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="stat-card">
+      <p class="stat-label">Total Problems Solved</p>
+      <p class="stat-value">{{ total_solved }}</p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="stat-card">
+      <p class="stat-label">Accuracy</p>
+      <p class="stat-value">{{ accuracy }}%</p>
+    </div>
+  </div>
+</div>
+
+<!-- Topic-wise Performance, Recommended Problems, Practice by Topic, Common Mistakes ... -->
+
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-6">
+    <div class="section-card">
+      <div class="section-header">
+        <h4>Topic-wise Performance</h4>
+      </div>
+      {% if topic_stats %}
+      <ul class="list-unstyled mb-0">
+        {% for topic, count in topic_stats.items() %}
+        <li class="topic-item">
+          <span class="topic-pill">{{ topic }}</span>
+          <span class="topic-count">{{ count }} solved</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty-text mb-0">You haven’t solved any problems yet. Start with an easy one!</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="section-card">
+      <div class="section-header">
+        <h4>Recommended Problems</h4>
+        <span class="section-subtitle">Based on your weak topics & accuracy</span>
+      </div>
+      {% if recommendations %}
+      <ul class="list-unstyled mb-0">
+        {% for p in recommendations %}
+        <li class="recommend-item">
+          <a href="{{ url_for('problem_detail', problem_id=p.id) }}" class="recommend-link">
+            {{ p.title }}
+            <span class="recommend-meta">
+              {{ p.topic }} • {{ p.difficulty }}
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="empty-text mb-0">No recommendations yet. Solve a few problems to get personalized picks.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="section-card mb-4">
+  <div class="section-header">
+    <h4>Practice by Topic</h4>
+    <span class="section-subtitle">Jump into a focused problem set</span>
+  </div>
+  <div class="row g-3">
+    {% for t in topics %}
+    <div class="col-6 col-md-3">
+      <a href="{{ url_for('problems', topic=t) }}" class="topic-card-link">
+        <div class="topic-card">
+          <div class="topic-card-title">{{ t }}</div>
+          <div class="topic-card-caption">Solve {{ t }} questions</div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="section-card mb-4">
+  <div class="section-header">
+    <h4>Common Mistakes (last 7 days)</h4>
+    <span class="section-subtitle">Improve the way you think about code</span>
+  </div>
+  {% if mistake_counts %}
+  <ul class="list-unstyled mb-0">
+    {% for mtype, count in mistake_counts.items() %}
+    <li class="mistake-item">
+      <span class="mistake-badge">{{ mtype }}</span>
+      <span class="mistake-count">{{ count }} time(s)</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty-text mb-0">No tracked mistakes yet. Keep solving and your coding habits will appear here.</p>
+  {% endif %}
+</div>
+
+{% endblock %}

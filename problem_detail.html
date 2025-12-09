@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ problem.title }}</h2>
+<p><strong>Topic:</strong> {{ problem.topic }} | <strong>Difficulty:</strong> {{ problem.difficulty }}</p>
+
+<h5>Description</h5>
+<p>{{ problem.description }}</p>
+
+{% if problem.constraints %}
+<h5>Constraints</h5>
+<pre>{{ problem.constraints }}</pre>
+{% endif %}
+
+{% if problem.example_input %}
+<h5>Example Input</h5>
+<pre>{{ problem.example_input }}</pre>
+{% endif %}
+
+{% if problem.example_output %}
+<h5>Example Output</h5>
+<pre>{{ problem.example_output }}</pre>
+{% endif %}
+
+<hr>
+
+<h4>Submit Your Solution</h4>
+<form method="post" action="{{ url_for('submit', problem_id=problem.id) }}">
+  <div class="mb-3">
+    <label class="form-label">Language</label>
+    <select name="language" class="form-select">
+      <option>Python</option>
+      <option>C++</option>
+      <option>Java</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Code</label>
+    <textarea name="code" class="form-control" rows="8" placeholder="Write your code here...">{{ code or "" }}</textarea>
+  </div>
+  <button class="btn btn-success" type="submit">Submit</button>
+  <p class="mt-2 small text-muted">
+    For "Two Sum", define a function <code>two_sum(nums, target)</code>. We will run it on the example input.
+  </p>
+</form>
+
+{% if status %}
+<hr>
+<h4>Result</h4>
+<p><strong>Status:</strong> {{ status }}</p>
+
+{% if error %}
+  <h6>Error:</h6>
+  <pre>{{ error }}</pre>
+{% else %}
+  <h6>Your Output:</h6>
+  <pre>{{ result_output }}</pre>
+  <h6>Expected Output:</h6>
+  <pre>{{ expected_output }}</pre>
+{% endif %}
+{% endif %}
+
+{% if coach_messages %}
+<hr>
+<h4>AI Code Coach Feedback</h4>
+<ul>
+  {% for msg in coach_messages %}
+    <li>{{ msg }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% if fix_suggestions %}
+<hr>
+<h4>Suggested Improvements (Auto-Fix)</h4>
+<p class="text-muted">
+  These are example patterns showing how you can rewrite your code more safely and efficiently.
+</p>
+
+{% for fx in fix_suggestions %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h6 class="card-title">{{ fx.title }}</h6>
+      <pre><code>{{ fx.code }}</code></pre>
+    </div>
+  </div>
+{% endfor %}
+{% endif %}
+
+
+{% endblock %}

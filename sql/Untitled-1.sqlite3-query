@@ -1,0 +1,57 @@
+-- database: ../devprep.db
+
+
+INSERT INTO problems
+(title, description, topic, difficulty, tags, constraints, example_input, example_output)
+VALUES
+(
+  'Two Sum',
+  'Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.',
+  'Array',
+  'Easy',
+  'hashmap,two-pointer',
+  '2 <= nums.length <= 10^4',
+  '[2,7,11,15], target = 9',
+  '[0,1]'
+),
+(
+  'Reverse String',
+  'Write a function that reverses a string.',
+  'String',
+  'Easy',
+  'two-pointer',
+  '1 <= s.length <= 10^5',
+  's = ''hello''',
+  '''olleh'''
+),
+(
+  'Balanced Parentheses',
+  'Given a string s containing just the characters ''('', '')'', ''{'', ''}'', ''['' and '']'', determine if the input string is valid.',
+  'Stack',
+  'Medium',
+  'stack',
+  '1 <= s.length <= 10^4',
+  's = ''()[]{}''',
+  'true'
+),
+(
+  'Maximum Depth of Binary Tree',
+  'Given the root of a binary tree, return its maximum depth.',
+  'Tree',
+  'Easy',
+  'dfs,recursion',
+  'Number of nodes is in the range [0, 10^4]',
+  'root = [3,9,20,null,null,15,7]',
+  '3'
+),
+(
+  'Climbing Stairs',
+  'You are climbing a staircase. It takes n steps to reach the top. Each time you can climb 1 or 2 steps. In how many distinct ways can you climb to the top?',
+  'DP',
+  'Easy',
+  'dp,fibonacci',
+  '1 <= n <= 45',
+  'n = 3',
+  '3'
+);
+SELECT * FROM problems;

@@ -1,0 +1,199 @@
+/* ---------- Page base (dark-ish) ---------- */
+body {
+  background-color: #020617; /* very dark navy */
+  color: #e5e7eb;
+}
+
+a {
+  color: #60a5fa;
+}
+
+a:hover {
+  color: #93c5fd;
+}
+
+/* ---------- Dashboard Layout ---------- */
+
+.dashboard-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0 4px;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.dashboard-subtitle {
+  color: #9ca3af;
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #1f2937, #111827);
+  border-radius: 16px;
+  padding: 18px 20px;
+  color: #f9fafb;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.25);
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Sections */
+
+.section-card {
+  background: #020617;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+  border: 1px solid #1f2933;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.section-header h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.section-subtitle {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.empty-text {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+/* Topic performance */
+
+.topic-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #1f2933;
+}
+
+.topic-item:last-child {
+  border-bottom: none;
+}
+
+.topic-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.12);
+  color: #bfdbfe;
+  font-size: 0.85rem;
+}
+
+.topic-count {
+  font-size: 0.85rem;
+  color: #e5e7eb;
+}
+
+/* Recommended problems */
+
+.recommend-item + .recommend-item {
+  margin-top: 8px;
+}
+
+.recommend-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #e5e7eb;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.recommend-link:hover {
+  background: #1f2937;
+  transform: translateY(-1px);
+}
+
+.recommend-meta {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Practice by Topic cards */
+
+.topic-card-link {
+  text-decoration: none;
+}
+
+.topic-card {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  transition: border-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.topic-card:hover {
+  border-color: #3b82f6;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15,23,42,0.7);
+}
+
+.topic-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e5e7eb;
+}
+
+.topic-card-caption {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+/* Mistakes list */
+
+.mistake-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #1f2933;
+}
+
+.mistake-item:last-child {
+  border-bottom: none;
+}
+
+.mistake-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+  font-size: 0.82rem;
+}
+
+.mistake-count {
+  font-size: 0.82rem;
+  color: #fca5a5;
+}
